@@ -2,6 +2,7 @@ import { useMemo, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import ProductCard from "../components/ProductCard";
 import { products } from "../data/products";
+import ScrollReveal from "../components/ScrollReveal";
 
 export default function Shop() {
   const [searchParams] = useSearchParams();
@@ -132,12 +133,13 @@ export default function Shop() {
 
         {filteredProducts.length > 0 ? (
           <div className="product-grid">
-            {filteredProducts.map((product) => (
-              <ProductCard
+              {filteredProducts.map((product, index) => (
+            <ScrollReveal
                 key={product.id}
-                product={product}
-              />
-            ))}
+                delay={index * 120}>
+                <ProductCard product={product} />
+             </ScrollReveal>
+                ))}
           </div>
         ) : (
           <div className="empty-state">

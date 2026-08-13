@@ -242,9 +242,10 @@ export const products = [
     images: [
       "https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?w=600",
     ],
+   
     description:
       "Lightweight premium sneakers designed for everyday comfort, training and active lifestyles.",
-    sizes: [],
+    sizes: ["7", "8", "9", "10", "11"],
     colors: ["white", "Grey"],
     stock: 12,
     featured: true,
@@ -286,7 +287,7 @@ export const products = [
     ],
     description:
       "Lightweight premium boots designed for everyday comfort and active lifestyles.",
-    sizes: ["S", "M", "L", "XL"],
+   sizes: ["7", "8", "9", "10", "11"],
     colors: ["Black"],
     stock: 10,
     featured: true,

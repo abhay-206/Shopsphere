@@ -1,0 +1,458 @@
+.promo-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 20px;
+
+  background: rgba(0, 0, 0, 0.65);
+
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+
+  animation: overlayFadeIn 0.35s ease forwards;
+}
+
+.promo-modal {
+  position: relative;
+
+  width: 100%;
+  max-width: 460px;
+
+  overflow: hidden;
+
+  background: #ffffff;
+
+  border-radius: 28px;
+
+  box-shadow:
+    0 30px 80px rgba(0, 0, 0, 0.35),
+    0 10px 30px rgba(0, 0, 0, 0.15);
+
+  animation: popupEnter 0.55s
+    cubic-bezier(0.175, 0.885, 0.32, 1.275)
+    forwards;
+}
+
+.promo-close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+
+  z-index: 10;
+
+  width: 40px;
+  height: 40px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border: none;
+  border-radius: 50%;
+
+  background: rgba(255, 255, 255, 0.95);
+
+  color: #222;
+
+  font-size: 28px;
+  font-weight: 300;
+
+  cursor: pointer;
+
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.12);
+
+  transition:
+    transform 0.25s ease,
+    background 0.25s ease,
+    color 0.25s ease;
+}
+
+.promo-close:hover {
+  background: #ef4444;
+  color: #fff;
+
+  transform: rotate(90deg) scale(1.05);
+}
+
+.promo-badge {
+  position: absolute;
+
+  top: 18px;
+  left: 18px;
+
+  z-index: 5;
+
+  padding: 8px 13px;
+
+  color: #fff;
+
+  background: linear-gradient(
+    135deg,
+    #ef4444,
+    #f97316
+  );
+
+  border-radius: 999px;
+
+  font-size: 11px;
+  font-weight: 800;
+
+  letter-spacing: 0.5px;
+
+  box-shadow:
+    0 5px 15px rgba(239, 68, 68, 0.35);
+
+  animation: badgePulse 1.8s infinite;
+}
+
+.promo-image-wrapper {
+  position: relative;
+
+  width: 100%;
+  height: 270px;
+
+  overflow: hidden;
+
+  background: #f5f5f5;
+}
+
+.promo-product-image {
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+
+  display: block;
+
+  transition: transform 0.6s ease;
+}
+
+.promo-modal:hover .promo-product-image {
+  transform: scale(1.06);
+}
+
+.promo-discount {
+  position: absolute;
+
+  right: 18px;
+  bottom: 18px;
+
+  padding: 9px 14px;
+
+  color: #fff;
+
+  background: #111827;
+
+  border-radius: 10px;
+
+  font-size: 14px;
+  font-weight: 800;
+
+  box-shadow:
+    0 5px 15px rgba(0, 0, 0, 0.25);
+}
+
+.promo-content {
+  padding: 28px 30px 25px;
+
+  text-align: center;
+}
+
+.promo-small-title {
+  margin: 0 0 7px;
+
+  color: #6366f1;
+
+  font-size: 11px;
+  font-weight: 800;
+
+  letter-spacing: 1.5px;
+}
+
+.promo-content h2 {
+  margin: 0;
+
+  color: #111827;
+
+  font-size: 27px;
+  line-height: 1.2;
+
+  font-weight: 800;
+}
+
+.promo-rating {
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  gap: 7px;
+
+  margin-top: 11px;
+}
+
+.promo-rating span {
+  color: #f59e0b;
+
+  font-size: 16px;
+
+  letter-spacing: 1px;
+}
+
+.promo-rating strong {
+  color: #333;
+
+  font-size: 14px;
+}
+
+.promo-rating small {
+  color: #777;
+
+  font-size: 12px;
+}
+
+.promo-description {
+  margin: 15px auto 0;
+
+  max-width: 370px;
+
+  color: #6b7280;
+
+  font-size: 14px;
+
+  line-height: 1.6;
+}
+
+.promo-price {
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  gap: 12px;
+
+  margin-top: 17px;
+}
+
+.new-price {
+  color: #111827;
+
+  font-size: 28px;
+
+  font-weight: 900;
+}
+
+.old-price {
+  color: #9ca3af;
+
+  font-size: 16px;
+
+  text-decoration: line-through;
+}
+
+.promo-stock {
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  gap: 7px;
+
+  margin-top: 12px;
+
+  color: #ef4444;
+
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.stock-dot {
+  width: 8px;
+  height: 8px;
+
+  border-radius: 50%;
+
+  background: #ef4444;
+
+  animation: stockPulse 1.2s infinite;
+}
+
+.promo-shop-button {
+  width: 100%;
+
+  margin-top: 20px;
+
+  padding: 15px 20px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 12px;
+
+  border: none;
+  border-radius: 14px;
+
+  color: #fff;
+
+  background: linear-gradient(
+    135deg,
+    #6366f1,
+    #8b5cf6
+  );
+
+  font-size: 16px;
+  font-weight: 700;
+
+  cursor: pointer;
+
+  box-shadow:
+    0 10px 25px rgba(99, 102, 241, 0.3);
+
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.promo-shop-button span {
+  font-size: 20px;
+
+  transition: transform 0.25s ease;
+}
+
+.promo-shop-button:hover {
+  transform: translateY(-3px);
+
+  box-shadow:
+    0 15px 30px rgba(99, 102, 241, 0.4);
+}
+
+.promo-shop-button:hover span {
+  transform: translateX(5px);
+}
+
+.promo-footer {
+  margin: 14px 0 0;
+
+  color: #9ca3af;
+
+  font-size: 11px;
+}
+
+@keyframes overlayFadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes popupEnter {
+  0% {
+    opacity: 0;
+
+    transform:
+      translateY(70px)
+      scale(0.75)
+      rotateX(10deg);
+  }
+
+  60% {
+    opacity: 1;
+
+    transform:
+      translateY(-8px)
+      scale(1.02)
+      rotateX(0);
+  }
+
+  100% {
+    opacity: 1;
+
+    transform:
+      translateY(0)
+      scale(1)
+      rotateX(0);
+  }
+}
+
+@keyframes badgePulse {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+
+  50% {
+    transform: scale(1.05);
+  }
+}
+
+@keyframes stockPulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.5);
+  }
+
+  70% {
+    box-shadow: 0 0 0 7px rgba(239, 68, 68, 0);
+  }
+
+  100% {
+    box-shadow: 0 0 0 0 rgba(239, 68, 68, 0);
+  }
+}
+
+@media (max-width: 600px) {
+  .promo-overlay {
+    padding: 15px;
+  }
+
+  .promo-modal {
+    max-width: 390px;
+    border-radius: 22px;
+  }
+
+  .promo-image-wrapper {
+    height: 220px;
+  }
+
+  .promo-content {
+    padding: 23px 20px 20px;
+  }
+
+  .promo-content h2 {
+    font-size: 23px;
+  }
+
+  .promo-description {
+    font-size: 13px;
+
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+
+    overflow: hidden;
+  }
+
+  .new-price {
+    font-size: 24px;
+  }
+
+  .promo-close {
+    width: 35px;
+    height: 35px;
+    font-size: 24px;
+  }
+
+  .promo-badge {
+    top: 14px;
+    left: 14px;
+    font-size: 9px;
+  }
+}
